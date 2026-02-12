@@ -1,0 +1,814 @@
+<!doctype html>
+<html lang="sv">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kandidatresa-audit | Employer Brand</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --bg: #efeff2;
+        --surface: #f8f8fa;
+        --card: #ffffff;
+        --ink: #151518;
+        --muted: #575a64;
+        --line: #dbdde5;
+        --purple: #6a43d1;
+        --purple-2: #8b2eff;
+        --pink: #d65095;
+        --orange: #f2a53e;
+      }
+
+      * { box-sizing: border-box; }
+
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Space Grotesk", sans-serif;
+      }
+
+      .shell {
+        width: min(1300px, 94vw);
+        margin: 0 auto;
+      }
+
+      .topbar {
+        display: flex;
+        justify-content: flex-end;
+        align-items: center;
+        padding: 22px 0;
+      }
+
+      .nav {
+        display: flex;
+        gap: 22px;
+        align-items: center;
+        color: #212327;
+      }
+
+      .nav a {
+        text-decoration: none;
+        color: inherit;
+        font-weight: 500;
+      }
+
+      .call-btn {
+        border: 0;
+        border-radius: 999px;
+        padding: 15px 28px;
+        font: inherit;
+        font-weight: 700;
+        color: #fff;
+        background: linear-gradient(135deg, #b201ff, #673dff);
+      }
+
+      .hero {
+        position: relative;
+        overflow: hidden;
+        border-radius: 22px;
+        padding: clamp(28px, 4vw, 52px);
+        background:
+          linear-gradient(140deg, rgba(255, 255, 255, 0.92), rgba(255, 255, 255, 0.86)),
+          repeating-linear-gradient(140deg, rgba(216, 210, 80, 0.12) 0 2px, rgba(255, 255, 255, 0.1) 2px 8px);
+        border: 1px solid #e4e5ea;
+      }
+
+      .hero::before,
+      .hero::after {
+        content: "";
+        position: absolute;
+        width: 38%;
+        height: 180px;
+        background: rgba(255, 255, 255, 0.6);
+        clip-path: polygon(0 0, 100% 0, 50% 100%);
+        top: 0;
+      }
+
+      .hero::before { right: 44%; }
+      .hero::after { right: -2%; }
+
+      .hero-grid {
+        position: relative;
+        z-index: 1;
+        display: block;
+      }
+
+      h1 {
+        margin: 0;
+        font-family: "Fraunces", serif;
+        font-size: clamp(2rem, 5vw, 4.8rem);
+        line-height: 0.98;
+        letter-spacing: -0.02em;
+        max-width: 720px;
+        background: linear-gradient(125deg, #f2b01d 0%, #de7d43 26%, #cb5a9e 58%, #7027ff 100%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+      }
+
+      .hero p {
+        font-size: clamp(1.05rem, 1.55vw, 1.85rem);
+        max-width: 640px;
+        color: #1f2026;
+        line-height: 1.36;
+        margin: 18px 0 0;
+      }
+
+      .chips {
+        margin-top: 18px;
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+
+      .chip {
+        border: 1px solid #e1d8ff;
+        background: #ffffff;
+        border-radius: 999px;
+        padding: 8px 12px;
+        font-size: 0.92rem;
+        font-weight: 600;
+      }
+
+      .main {
+        margin: 22px 0 56px;
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 16px;
+      }
+
+      .panel {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        padding: clamp(18px, 3vw, 26px);
+      }
+
+      .panel h2 {
+        margin: 0;
+        font-size: clamp(1.5rem, 2.1vw, 2.4rem);
+      }
+
+      .panel .desc {
+        margin: 8px 0 18px;
+        color: var(--muted);
+        max-width: 850px;
+      }
+
+      .stage {
+        border: 1px solid #e4e5ed;
+        border-radius: 14px;
+        padding: 12px;
+        background: #fcfcff;
+      }
+
+      .stage + .stage { margin-top: 10px; }
+
+      .stage strong {
+        display: block;
+        margin-bottom: 8px;
+        font-size: 1rem;
+      }
+
+      .q {
+        display: grid;
+        grid-template-columns: auto 1fr;
+        gap: 9px;
+        align-items: start;
+        padding: 5px 0;
+        color: #2a2b32;
+        font-size: 0.95rem;
+      }
+
+      .q input {
+        margin-top: 2px;
+        width: 17px;
+        height: 17px;
+        accent-color: var(--purple);
+      }
+
+      .cta-row {
+        margin-top: 16px;
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+
+      .btn {
+        appearance: none;
+        border: 0;
+        cursor: pointer;
+        border-radius: 12px;
+        padding: 13px 18px;
+        font: inherit;
+        font-weight: 700;
+      }
+
+      .btn.primary {
+        color: #fff;
+        background: linear-gradient(130deg, #6a43d1, #8b2eff);
+      }
+
+      .btn.ghost {
+        color: #4b4d57;
+        background: #f2f3f8;
+        border: 1px solid #dde0ea;
+      }
+
+      .lock {
+        border: 1px dashed #cfc4f7;
+        background: #f8f4ff;
+        border-radius: 14px;
+        padding: 14px;
+      }
+
+      .lock h3 {
+        margin: 0 0 6px;
+        font-size: 1.1rem;
+      }
+
+      .form-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+      }
+
+      .field { margin-top: 12px; }
+
+      label {
+        display: block;
+        font-weight: 600;
+        margin-bottom: 6px;
+      }
+
+      input[type="text"],
+      input[type="email"],
+      select {
+        width: 100%;
+        border: 2px solid #e2e3ea;
+        border-radius: 10px;
+        padding: 12px;
+        font: inherit;
+        background: #fff;
+      }
+
+      .consent {
+        margin-top: 10px;
+        display: grid;
+        grid-template-columns: auto 1fr;
+        gap: 8px;
+        align-items: start;
+        color: #4d4f59;
+      }
+
+      .error {
+        margin-top: 9px;
+        color: #b3261e;
+        font-weight: 600;
+      }
+
+      .hidden { display: none; }
+
+      .report {
+        background: #f4f4f7;
+        border: 1px solid #e4e4ea;
+        border-radius: 16px;
+        padding: clamp(16px, 2.5vw, 24px);
+      }
+
+      .mail {
+        background: var(--purple);
+        color: #fff;
+        padding: 14px;
+        border-radius: 12px;
+        font-weight: 600;
+      }
+
+      .level {
+        margin-top: 12px;
+        display: inline-block;
+        padding: 10px 14px;
+        background: var(--purple);
+        color: #fff;
+        border-radius: 10px;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        font-weight: 700;
+        font-size: 0.88rem;
+      }
+
+      .impact-title {
+        margin: 12px 0 8px;
+        font-size: clamp(2rem, 4.2vw, 4.5rem);
+        line-height: 0.95;
+      }
+
+      .impact-body {
+        margin: 0;
+        color: #50525c;
+        max-width: 880px;
+        font-size: 1.08rem;
+        line-height: 1.5;
+      }
+
+      .gaps {
+        margin-top: 16px;
+        border-left: 4px solid var(--purple);
+        border-radius: 12px;
+        background: #f7f7fa;
+        border: 1px solid #e2e2e9;
+        padding: 14px;
+      }
+
+      .gaps h4,
+      .actions h4 {
+        margin: 0 0 10px;
+        font-size: clamp(1.5rem, 2.5vw, 2.5rem);
+      }
+
+      .gaps ul {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+      }
+
+      .gaps li {
+        border-top: 1px solid #ddddE5;
+        padding: 12px 0;
+        display: grid;
+        grid-template-columns: auto 1fr;
+        gap: 10px;
+        font-size: 1.02rem;
+      }
+
+      .gaps li:first-child { border-top: 0; }
+
+      .x {
+        color: var(--purple);
+        font-size: 1.2rem;
+        font-weight: 700;
+      }
+
+      .actions { margin-top: 18px; }
+
+      .action {
+        background: #fafafd;
+        border: 1px solid #e2e3eb;
+        border-radius: 12px;
+        padding: 14px;
+      }
+
+      .action + .action { margin-top: 10px; }
+
+      .action-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .action-title {
+        margin: 0;
+        font-size: clamp(1.15rem, 2vw, 1.9rem);
+      }
+
+      .prio {
+        border-radius: 999px;
+        color: #fff;
+        padding: 7px 11px;
+        font-size: 0.78rem;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        font-weight: 700;
+      }
+
+      .prio.high { background: #6d45d2; }
+      .prio.mid { background: #8d6de5; }
+      .prio.low { background: #b09cf0; }
+
+      .action p {
+        margin: 8px 0 0;
+        color: #565862;
+      }
+
+      .action .impact {
+        color: var(--purple);
+        font-weight: 700;
+      }
+
+      .report-cta {
+        margin-top: 16px;
+        background: var(--purple);
+        color: #fff;
+        border-radius: 14px;
+        padding: 24px;
+        text-align: center;
+      }
+
+      .report-cta h5 {
+        margin: 0;
+        font-size: clamp(1.7rem, 3vw, 2.8rem);
+      }
+
+      .report-cta p {
+        margin: 10px auto 14px;
+        max-width: 620px;
+        line-height: 1.45;
+      }
+
+      .report-cta .btn {
+        background: #fff;
+        color: var(--purple);
+        width: min(450px, 100%);
+      }
+
+      @media (max-width: 1080px) {
+        .nav { display: none; }
+      }
+
+      @media (max-width: 740px) {
+        .form-grid { grid-template-columns: 1fr; }
+        .impact-title { line-height: 1; }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="shell topbar">
+      <nav class="nav">
+        <a href="#">Product</a>
+        <a href="#">Solutions</a>
+        <a href="#">Success stories</a>
+        <a href="#">Resources</a>
+        <a href="#">Pricing</a>
+        <button class="call-btn" type="button">Book a call</button>
+      </nav>
+    </header>
+
+    <main class="shell">
+      <section class="hero">
+        <div class="hero-grid">
+          <div>
+            <h1>Interactive candidate journey audit for employer branding</h1>
+            <p>Få syn på era största styrkor och viktigaste utvecklingsområden genom hela talangresan.</p>
+            <div class="chips">
+              <span class="chip">ca 4 minuter</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="main">
+        <section class="panel" id="assessmentSection">
+          <h2>Kandidatresa self-check</h2>
+          <p class="desc">Gå igenom alla steg och <strong>kryssa i det som stämmer för er organisation.</strong></p>
+
+          <div id="stageRoot"></div>
+
+          <div class="cta-row">
+            <button id="continueBtn" class="btn primary" type="button">Fortsätt till resultat</button>
+            <button id="resetBtn" class="btn ghost" type="button">Nollställ</button>
+          </div>
+        </section>
+
+        <section class="panel hidden" id="leadSection">
+          <div class="lock">
+            <h3>Lås upp din rapport</h3>
+            <p style="margin:0;color:#544f6a;">Du har gjort self-checken. Fyll i uppgifterna för att se resultatet direkt.</p>
+          </div>
+
+          <form id="leadForm" novalidate>
+            <div class="form-grid">
+              <div class="field">
+                <label for="email">Work Email*</label>
+                <input id="email" type="email" placeholder="you@company.com" />
+              </div>
+              <div class="field">
+                <label for="name">Full Name*</label>
+                <input id="name" type="text" placeholder="Your name" />
+              </div>
+              <div class="field">
+                <label for="company">Company Name*</label>
+                <input id="company" type="text" placeholder="Your company" />
+              </div>
+              <div class="field">
+                <label for="role">Your Role</label>
+                <select id="role">
+                  <option value="">Select your role...</option>
+                  <option>CEO / Founder</option>
+                  <option>CHRO / HR Director</option>
+                  <option>Talent Acquisition</option>
+                  <option>Employer Branding</option>
+                  <option>Kommunikation / Marknad</option>
+                  <option>Annan roll</option>
+                </select>
+              </div>
+            </div>
+
+            <label class="consent">
+              <input id="consent" type="checkbox" />
+              <span>I agree to receive employer branding insights and recommendations.</span>
+            </label>
+
+            <div class="cta-row">
+              <button class="btn primary" type="submit">Visa min rapport</button>
+            </div>
+            <div id="error" class="error"></div>
+          </form>
+        </section>
+
+        <section class="report hidden" id="reportSection">
+          <div class="mail" id="mailBanner"></div>
+          <div class="level" id="levelChip"></div>
+          <h3 class="impact-title" id="impactTitle"></h3>
+          <p class="impact-body" id="impactBody"></p>
+
+          <section class="gaps">
+            <h4>Critical gaps identified</h4>
+            <ul id="gapList"></ul>
+          </section>
+
+          <section class="actions">
+            <h4>Recommended Actions</h4>
+            <div id="actionList"></div>
+          </section>
+
+          <section class="report-cta">
+            <h5>Ready to transform your employer brand?</h5>
+            <p>Boka ett kostnadsfritt samtal för att gå igenom er personliga roadmap.</p>
+            <button class="btn" type="button">Book call with EB advisor</button>
+          </section>
+
+          <div class="cta-row" style="margin-top:14px;">
+            <button id="againBtn" class="btn ghost" type="button">Take assessment again</button>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <script>
+      const stages = [
+        { id: "awareness", title: "1. Awareness", questions: [
+          "Ert EVP är tydligt i extern kommunikation.",
+          "Ni använder verkliga medarbetarröster i innehåll.",
+          "Ni har målgruppsanpassade budskap för viktiga roller.",
+          "Innehållet leder vidare till karriärsida/ansökan."
+        ]},
+        { id: "consideration", title: "2. Consideration", questions: [
+          "Karriärsidan förklarar kultur och uppdrag tydligt.",
+          "Kandidater hittar svar på vanliga frågor.",
+          "Budskapet är enhetligt mellan karriärsida och jobbannonser.",
+          "Det finns tydliga förtroendesignaler nära ansökan."
+        ]},
+        { id: "application", title: "3. Ansökan", questions: [
+          "Ansökan fungerar smidigt i mobil.",
+          "Ni frågar bara efter nödvändig info i första steget.",
+          "Kandidaten får snabb och tydlig bekräftelse.",
+          "Ni följer upp var kandidater hoppar av."
+        ]},
+        { id: "selection", title: "4. Urval", questions: [
+          "Process och tidslinje är tydlig för kandidater.",
+          "Intervjuare jobbar enhetligt med kandidatupplevelse.",
+          "Ni återkopplar snabbt i varje steg.",
+          "Ni samlar kandidatfeedback löpande."
+        ]},
+        { id: "offer", title: "5. Erbjudande", questions: [
+          "Erbjudandet hänger ihop med ert employer brand.",
+          "Teamet har gemensam metod för vanliga invändningar.",
+          "Ni har tydlig plan mellan signering och start.",
+          "Ni följer upp orsaker till nej tack."
+        ]},
+        { id: "onboarding", title: "6. Onboarding", questions: [
+          "Ni har en tydlig 30/60/90-plan.",
+          "Kultur och arbetssätt introduceras tidigt.",
+          "Chefens ansvar i onboarding är tydligt.",
+          "Ni mäter hur onboarding fungerar."
+        ]},
+        { id: "activation", title: "7. Intern aktivering", questions: [
+          "Ledare omsätter EVP i konkreta beteenden.",
+          "Ni har forum/ritualer som stärker kultur.",
+          "Intern upplevelse matchar externa löften.",
+          "Ni har ett enkelt ambassadörsupplägg."
+        ]},
+        { id: "retention", title: "8. Kultur-loop", questions: [
+          "Ni följer retention i viktiga målgrupper.",
+          "Ni använder puls- och exitinsikter i förbättringsarbete.",
+          "Ni har tydligt ägarskap för hela kandidatresan.",
+          "Ni prioriterar förbättringar utifrån data varje kvartal."
+        ]}
+      ];
+
+      const gapMessages = {
+        awareness: {
+          high: "Career site and first impression not optimized - losing candidates at first touchpoint",
+          medium: "First impression and EVP visibility are uneven - reducing candidate interest early",
+          low: "First touchpoint can be sharpened - clearer EVP will strengthen attraction"
+        },
+        consideration: {
+          high: "Employer brand story is unclear - candidates struggle to see why they should choose you",
+          medium: "Your narrative lacks consistency - trust is built too slowly in consideration phase",
+          low: "Story and proof points are present but can be made more compelling"
+        },
+        application: {
+          high: "Application flow creates friction - qualified candidates drop before completion",
+          medium: "Application journey is heavier than needed - affecting conversion rate",
+          low: "Application experience works but can be streamlined for stronger completion"
+        },
+        selection: {
+          high: "Candidate experience in selection is inconsistent - damaging employer brand with each hire cycle",
+          medium: "Selection process quality varies between teams - candidate confidence is affected",
+          low: "Selection experience is solid but would benefit from tighter consistency"
+        },
+        offer: {
+          high: "Offer and preboarding process is weak - top candidates are at risk before start date",
+          medium: "Offer phase lacks structure - reducing acceptance momentum",
+          low: "Offer experience is stable but can be strengthened to secure more yes-decisions"
+        },
+        onboarding: {
+          high: "Onboarding is inconsistent - failing to activate the new hire promise",
+          medium: "Onboarding quality differs across teams - slowing engagement and ramp-up",
+          low: "Onboarding foundation is in place but can be improved for faster impact"
+        },
+        activation: {
+          high: "Internal culture activation is weak - employees are not yet strong brand advocates",
+          medium: "Internal activation happens unevenly - limiting credibility and culture spread",
+          low: "Internal activation exists but can become more structured and visible"
+        },
+        retention: {
+          high: "No clear measurement rhythm - hard to prove or improve employer brand ROI",
+          medium: "Retention insights are fragmented - making prioritization slower than needed",
+          low: "Measurement is started but can be tightened for clearer strategic decisions"
+        }
+      };
+
+      const actionMap = {
+        awareness: ["Career Site Redesign & Optimization", "Tydliggör EVP och stärk första intrycket med konkret bevis och bättre CTA.", "Impact: Större inflöde av relevanta kandidater"],
+        consideration: ["Employer Brand Story & Content", "Skapa enkel innehållsstruktur som besvarar kandidaters viktigaste frågor.", "Impact: Högre engagemang i övervägandefasen"],
+        application: ["Application Flow Simplification", "Kortare ansökan och bättre mobilupplevelse för att minska avhopp.", "Impact: Fler slutförda ansökningar"],
+        selection: ["Candidate Experience Standard", "Gemensam standard för intervjuer och återkoppling i hela processen.", "Impact: Starkare kandidatupplevelse"],
+        offer: ["Offer & Preboarding Framework", "Enhetlig process från erbjudande till start för att minska tapp.", "Impact: Högre offer acceptance"],
+        onboarding: ["30/60/90 Onboarding Program", "Inför tydlig onboardingplan med ansvar, mål och uppföljning.", "Impact: Snabbare tid till produktivitet"],
+        activation: ["Internal Activation Playbook", "Stöd chefer och medarbetare att aktivera kultur och varumärkeslöfte internt.", "Impact: Starkare intern trovärdighet"],
+        retention: ["Retention & Insights Rhythm", "Skapa enkel rytm för retentiondata, pulsmätning och förbättringsbeslut.", "Impact: Långsiktigt bättre effekt av EB-arbetet"]
+      };
+
+      const stageRoot = document.getElementById("stageRoot");
+      const continueBtn = document.getElementById("continueBtn");
+      const resetBtn = document.getElementById("resetBtn");
+      const leadSection = document.getElementById("leadSection");
+      const leadForm = document.getElementById("leadForm");
+      const reportSection = document.getElementById("reportSection");
+      const errorNode = document.getElementById("error");
+      const againBtn = document.getElementById("againBtn");
+
+      function drawChecklist() {
+        stageRoot.innerHTML = stages.map((stage) => {
+          return `
+            <article class="stage">
+              <strong>${stage.title}</strong>
+              ${stage.questions.map((q, i) => `
+                <label class="q">
+                  <input type="checkbox" data-stage="${stage.id}" data-q="${i}" />
+                  <span>${q}</span>
+                </label>
+              `).join("")}
+            </article>
+          `;
+        }).join("");
+      }
+
+      function calculateScore() {
+        const stageResults = stages.map((stage) => {
+          const inputs = document.querySelectorAll(`input[data-stage="${stage.id}"]`);
+          const checked = Array.from(inputs).filter((el) => el.checked).length;
+          const total = inputs.length;
+          const missing = total - checked;
+          const missingPct = Math.round((missing / total) * 100);
+          return { id: stage.id, missing, total, missingPct };
+        });
+
+        const totalQuestions = stageResults.reduce((sum, s) => sum + s.total, 0);
+        const totalMissing = stageResults.reduce((sum, s) => sum + s.missing, 0);
+        const score = Math.round((totalMissing / totalQuestions) * 100);
+        return { score, stageResults };
+      }
+
+      function maturity(score) {
+        if (score < 34) {
+          return [
+            "Maturity Level: Advanced",
+            "Strong Position with Focus Areas",
+            "Ni har en stark grund. Fokusera nu på de få steg där kandidater fortfarande tappar fart."
+          ];
+        }
+        if (score < 67) {
+          return [
+            "Maturity Level: Developing",
+            "Clear Opportunity for Impact",
+            "Ni har mycket som fungerar men också tydliga luckor. Med rätt prioritering kan ni skapa snabb effekt."
+          ];
+        }
+        return [
+          "Maturity Level: Foundational",
+          "Significant Opportunity for Impact",
+          "Ni har stor förbättringspotential genom hela resan. Bra nyhet: ni kan få tydliga resultat snabbt med rätt roadmap."
+        ];
+      }
+
+      function prio(index) {
+        if (index === 0) return ["HIGH PRIORITY", "high"];
+        if (index === 1) return ["MEDIUM PRIORITY", "mid"];
+        return ["LOW PRIORITY", "low"];
+      }
+
+      function softGapText(id, missingPct) {
+        if (missingPct >= 67) return gapMessages[id].high;
+        if (missingPct >= 34) return gapMessages[id].medium;
+        return gapMessages[id].low;
+      }
+
+      function validateLead() {
+        const email = document.getElementById("email").value.trim();
+        const name = document.getElementById("name").value.trim();
+        const company = document.getElementById("company").value.trim();
+        const consent = document.getElementById("consent").checked;
+        const validEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+
+        if (!email || !name || !company) return "Fyll i Work Email, Full Name och Company Name.";
+        if (!validEmail) return "Ange en giltig e-postadress.";
+        if (!consent) return "Du behöver godkänna samtycke för att se rapporten.";
+        return "";
+      }
+
+      function showReport() {
+        const err = validateLead();
+        if (err) {
+          errorNode.textContent = err;
+          return;
+        }
+        errorNode.textContent = "";
+
+        const email = document.getElementById("email").value.trim();
+        const { score, stageResults } = calculateScore();
+        const [level, title, body] = maturity(score);
+
+        document.getElementById("mailBanner").textContent = `We've sent a copy of your results to ${email} so you can review them anytime.`;
+        document.getElementById("levelChip").textContent = level;
+        document.getElementById("impactTitle").textContent = title;
+        document.getElementById("impactBody").textContent = body;
+
+        const sorted = [...stageResults].sort((a, b) => b.missingPct - a.missingPct);
+
+        document.getElementById("gapList").innerHTML = sorted.slice(0, 6).map((s) => {
+          return `<li><span class="x">×</span><span>${softGapText(s.id, s.missingPct)}</span></li>`;
+        }).join("");
+
+        document.getElementById("actionList").innerHTML = sorted.slice(0, 3).map((s, i) => {
+          const [titleText, bodyText, impactText] = actionMap[s.id];
+          const [prioText, prioClass] = prio(i);
+          return `
+            <article class="action">
+              <div class="action-top">
+                <h5 class="action-title">${titleText}</h5>
+                <span class="prio ${prioClass}">${prioText}</span>
+              </div>
+              <p>${bodyText}</p>
+              <p class="impact">${impactText}</p>
+            </article>
+          `;
+        }).join("");
+
+        reportSection.classList.remove("hidden");
+        reportSection.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+
+      continueBtn.addEventListener("click", () => {
+        leadSection.classList.remove("hidden");
+        leadSection.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+
+      leadForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        showReport();
+      });
+
+      resetBtn.addEventListener("click", () => {
+        document.querySelectorAll('input[type="checkbox"][data-stage]').forEach((el) => { el.checked = false; });
+        leadSection.classList.add("hidden");
+        reportSection.classList.add("hidden");
+      });
+
+      againBtn.addEventListener("click", () => {
+        leadForm.reset();
+        document.querySelectorAll('input[type="checkbox"][data-stage]').forEach((el) => { el.checked = false; });
+        leadSection.classList.add("hidden");
+        reportSection.classList.add("hidden");
+        document.getElementById("assessmentSection").scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+
+      drawChecklist();
+    </script>
+  </body>
+</html>
